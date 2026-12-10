@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102d38">
     <title>Créer un compte — Balalike</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'balades/images/logo-balalike.svg' %}" sizes="any">
     <link rel="stylesheet" href="{% static 'balades/social.css' %}">
+    <link rel="stylesheet" href="{% static 'balades/glass.css' %}">
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <main id="contenu" class="auth-shell">
-        <a class="brand" href="{% url 'accueil' %}"><span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span></a>
+        <a class="brand" href="{% url 'accueil' %}"><img class="brand-logo" src="{% static 'balades/images/logo-balalike.svg' %}" alt="" width="40" height="40"><span>balalike<span class="brand-period">.</span></span></a>
         <section class="form-card auth-card" aria-labelledby="page-title">
             <p class="eyebrow">BIENVENUE DANS LA COMMUNAUTÉ</p>
             <h1 id="page-title">Créer un compte<span class="brand-period">.</span></h1>
@@ -27,10 +29,10 @@
                         {% if field.errors %}<div class="field-errors" role="alert">{{ field.errors }}</div>{% endif %}
                     </div>
                 {% endfor %}
-                <button class="primary-button" type="submit">Créer mon compte <span aria-hidden="true">↗</span></button>
+                <button class="primary-button btn-balalike-glass" type="submit">Créer mon compte <span aria-hidden="true">↗</span></button>
             </form>
-            <p class="auth-switch">Déjà membre ? <a href="{% url 'login' %}">Se connecter</a></p>
-            <a class="back-link" href="{% url 'accueil' %}">← Voir les balades</a>
+            <p class="auth-switch">Déjà membre ? <a class="btn-balalike-glass" href="{% url 'login' %}">Se connecter</a></p>
+            <a class="back-link btn-balalike-glass" href="{% url 'accueil' %}">← Voir les balades</a>
         </section>
     </main>
 </body>

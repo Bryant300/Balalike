@@ -7,6 +7,25 @@ from django.db import models
 from .validators import validate_photo_size
 
 
+AVATAR_CHOICES = (
+    ('avatar_1', 'Avatar 1'),
+    ('avatar_2', 'Avatar 2'),
+    ('avatar_3', 'Avatar 3'),
+)
+
+
+class ProfilUtilisateur(models.Model):
+    utilisateur = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='profil_balalike',
+    )
+    avatar = models.CharField(max_length=16, choices=AVATAR_CHOICES, blank=True, default='')
+
+    def __str__(self):
+        return f'Profil de {self.utilisateur}'
+
+
 def publication_photo_path(instance, filename):
     extension = Path(filename).suffix.lower()
     if extension not in {'.jpg', '.jpeg', '.png', '.webp'}:
@@ -37,7 +56,13 @@ class Balade(models.Model):
 
 
 class Publication(models.Model):
-    balade = models.ForeignKey(Balade, on_delete=models.PROTECT, related_name='publications')
+    balade = models.ForeignKey(
+        Balade,
+        on_delete=models.SET_NULL,
+        related_name='publications',
+        null=True,
+        blank=True,
+    )
     auteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='publications')
     texte = models.TextField(max_length=1200)
     photo = models.ImageField(upload_to=publication_photo_path, validators=[validate_photo_size])
@@ -49,8 +74,8 @@ class Publication(models.Model):
 
     def clean(self):
         super().clean()
-        if self.balade_id and self.balade.statut != Balade.Statut.VALIDEE:
+        if self.balade is not None and self.balade.statut != Balade.Statut.VALIDEE:
             raise ValidationError({'balade': 'Une publication doit être liée à une balade validée.'})
 
     def __str__(self):
-        return f'{self.auteur} · {self.balade}'
+        return f'{self.auteur} · {self.balade or "Balade personnelle"}'

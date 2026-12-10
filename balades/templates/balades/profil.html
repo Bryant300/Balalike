@@ -1,0 +1,136 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d38">
+    <title>Mon profil — Balalike</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'balades/images/logo-balalike.svg' %}" sizes="any">
+    <link rel="stylesheet" href="{% static 'balades/social.css' %}">
+    <link rel="stylesheet" href="{% static 'balades/glass.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'accueil' %}" aria-label="Balalike, accueil">
+                <img class="brand-logo" src="{% static 'balades/images/logo-balalike.svg' %}" alt="" width="40" height="40">
+                <span>balalike<span class="brand-period">.</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a class="nav-item btn-balalike-glass" href="{% url 'catalogue' %}" aria-label="Les Balades">
+                    <img class="nav-icon-image" src="{% static 'balades/images/icon-balades.svg' %}" alt="">
+                </a>
+                <a class="nav-item btn-balalike-glass" href="{% url 'profil' %}" aria-current="page" aria-label="Profil">
+                    <img class="profile-nav-icon" src="{% static 'balades/images/profile-icon.png' %}" alt="">
+                </a>
+                <a class="nav-item nav-create btn-balalike-glass" href="{% url 'creer_publication' %}" aria-label="Partager">
+                    <img class="nav-icon-image" src="{% static 'balades/images/icon-partager.svg' %}" alt="">
+                </a>
+                <form class="nav-logout" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}<button class="btn-balalike-glass" type="submit" aria-label="Déconnexion">
+                        <img class="nav-icon-image" src="{% static 'balades/images/icon-deconnexion.svg' %}" alt="">
+                    </button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu" class="social-shell profile-shell">
+        <header class="feed-intro">
+            <p class="eyebrow">VOTRE ESPACE BALALIKE</p>
+            <h1>Bonjour {{ request.user.username }}<span class="brand-period">.</span></h1>
+            <p>Retrouvez votre avatar, vos publications et vos propositions de balades.</p>
+        </header>
+
+        <section class="profile-layout" aria-label="Informations du profil">
+            <div class="form-card profile-avatar-card">
+                <div class="profile-avatar-current">
+                    <img class="profile-avatar-image{% if not avatar_personnalise %} profile-avatar-default{% endif %}"
+                        src="{% static avatar_actuel %}" alt="Avatar de {{ request.user.username }}" width="112" height="112">
+                    <h2>{{ request.user.username }}</h2>
+                </div>
+                <form method="post" class="avatar-form">
+                    {% csrf_token %}
+                    <fieldset>
+                        <legend>Choisissez votre avatar</legend>
+                        <div class="avatar-options">
+                            {% for avatar in avatars %}
+                            <label class="avatar-option">
+                                <input type="radio" name="avatar" value="{{ avatar.value }}" {% if avatar.selected %}checked{% endif %}>
+                                <img class="avatar-choice-image{% if not avatar.value %} avatar-choice-default{% endif %}"
+                                    src="{% static avatar.image %}" alt="" width="76" height="76" loading="lazy">
+                                <span>{{ avatar.label }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    {% if form.avatar.errors %}<p class="field-errors" role="alert">{{ form.avatar.errors }}</p>{% endif %}
+                    <button class="primary-button btn-balalike-glass" type="submit">Enregistrer mon avatar</button>
+                </form>
+            </div>
+
+            <section class="profile-section" aria-labelledby="publications-title">
+                <div class="profile-section-heading">
+                    <div>
+                        <p class="eyebrow">VOS RÉCITS</p>
+                        <h2 id="publications-title">Mes publications</h2>
+                    </div>
+                    <span class="profile-count">{{ publications|length }}</span>
+                </div>
+                <div class="profile-publications">
+                    {% for publication in publications %}
+                    <article class="publication-card profile-publication">
+                        <img class="publication-photo" src="{% url 'publication_photo' publication.pk %}"
+                            alt="{{ publication.description_photo }}" loading="lazy">
+                        <div class="publication-body">
+                            <p class="post-date">{{ publication.creee_le|date:"j F Y" }}</p>
+                            <p class="publication-text">{{ publication.texte|linebreaksbr }}</p>
+                            {% if publication.balade %}
+                            <h3>{{ publication.balade.titre }}</h3>
+                            <p class="walk-location">{{ publication.balade.commune }} · {{ publication.balade.distance_km }} km</p>
+                            {% else %}
+                            <p class="personal-walk-label">Balade personnelle</p>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state profile-empty">
+                        <h3>Aucune publication pour le moment.</h3>
+                        <p>Partagez une photo et un récit, avec ou sans balade associée.</p>
+                        <a class="primary-link btn-balalike-glass" href="{% url 'creer_publication' %}">Partager une balade</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </section>
+
+        <section class="profile-section profile-walks" aria-labelledby="balades-title">
+            <div class="profile-section-heading">
+                <div>
+                    <p class="eyebrow">SUIVI DE VOS PROPOSITIONS</p>
+                    <h2 id="balades-title">Mes balades proposées</h2>
+                </div>
+                <span class="profile-count">{{ balades|length }}</span>
+            </div>
+            <div class="profile-walk-list">
+                {% for balade in balades %}
+                <article class="profile-walk-card">
+                    <div>
+                        <h3>{{ balade.titre }}</h3>
+                        <p>{{ balade.commune }} <span aria-hidden="true">·</span> {{ balade.distance_km }} km</p>
+                    </div>
+                    <span class="status-badge status-{{ balade.statut }}">{{ balade.get_statut_display }}</span>
+                </article>
+                {% empty %}
+                <div class="empty-state profile-empty">
+                    <h3>Vous n’avez pas encore proposé de balade.</h3>
+                    <p>Les propositions apparaîtront ici avec leur statut de validation.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none">
+  <defs>
+    <linearGradient id="connexion-grad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6A68D" />
+      <stop offset="100%" stop-color="#6BA8E5" />
+    </linearGradient>
+    <linearGradient id="connexion-fill" x1="5" y1="4" x2="19" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6A68D" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#8EC5FC" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <path d="M7 19.5V10.5C7 6.91 9.91 4 13.5 4C17.09 4 20 6.91 20 10.5V19.5H7Z" fill="url(#connexion-fill)" stroke="url(#connexion-grad)" stroke-width="1.8" stroke-linejoin="round" />
+  <circle cx="13.5" cy="10.2" r="2.3" stroke="url(#connexion-grad)" stroke-width="1.7" />
+  <path d="M10.2 16.8C10.8 15.1 12 14.2 13.5 14.2C15 14.2 16.2 15.1 16.8 16.8" stroke="url(#connexion-grad)" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="4.5" cy="12" r="1.8" fill="#FFFFFF" stroke="#F6A68D" stroke-width="1.7" />
+  <path d="M6.3 12H9.2M8 12V13.6" stroke="#F6A68D" stroke-width="1.7" stroke-linecap="round" />
+</svg>

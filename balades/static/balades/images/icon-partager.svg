@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none">
+  <defs>
+    <linearGradient id="partager-grad" x1="4" y1="12" x2="20" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6A68D" />
+      <stop offset="100%" stop-color="#6BA8E5" />
+    </linearGradient>
+    <linearGradient id="partager-fill" x1="4" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6A68D" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#8EC5FC" stop-opacity="0.32" />
+    </linearGradient>
+  </defs>
+  <path d="M8.6 10.7L15.4 6.8M8.6 13.3L15.4 17.2" stroke="url(#partager-grad)" stroke-width="2" stroke-linecap="round" />
+  <circle cx="6" cy="12" r="2.8" fill="url(#partager-fill)" stroke="url(#partager-grad)" stroke-width="1.8" />
+  <circle cx="18" cy="5.5" r="2.8" fill="url(#partager-fill)" stroke="url(#partager-grad)" stroke-width="1.8" />
+  <circle cx="18" cy="18.5" r="2.8" fill="url(#partager-fill)" stroke="url(#partager-grad)" stroke-width="1.8" />
+</svg>

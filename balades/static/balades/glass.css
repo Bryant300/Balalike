@@ -1,0 +1,112 @@
+:root {
+    --balalike-glass-text: #13293d;
+    --balalike-glass-border: rgba(130, 176, 214, .52);
+    --balalike-glass-surface: linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(220, 239, 255, .82) 56%, rgba(255, 224, 216, .68));
+}
+
+.btn-balalike-glass {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+    min-height: 42px;
+    padding: .6rem .95rem;
+    color: var(--balalike-glass-text);
+    background: var(--balalike-glass-surface);
+    border: 1px solid var(--balalike-glass-border);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .94),
+        0 7px 18px rgba(19, 41, 61, .13),
+        0 3px 10px rgba(246, 166, 141, .16);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 720;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.btn-balalike-glass:hover {
+    color: var(--balalike-glass-text);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(210, 234, 255, .9) 54%, rgba(255, 214, 203, .78));
+    box-shadow: inset 0 1px 0 #fff,
+        0 10px 22px rgba(19, 41, 61, .16),
+        0 4px 13px rgba(246, 166, 141, .22);
+    transform: translateY(-2px);
+}
+
+.btn-balalike-glass:focus-visible {
+    color: var(--balalike-glass-text);
+    outline: 3px solid #b66b36;
+    outline-offset: 3px;
+}
+
+.btn-balalike-glass:active {
+    box-shadow: inset 0 2px 5px rgba(19, 41, 61, .12),
+        0 2px 7px rgba(19, 41, 61, .12);
+    transform: translateY(0) scale(.98);
+}
+
+.btn-balalike-glass:disabled,
+.btn-balalike-glass[aria-disabled="true"] {
+    cursor: not-allowed;
+    filter: grayscale(.3);
+    opacity: .62;
+    transform: none;
+}
+
+.nav-item.btn-balalike-glass {
+    align-self: center;
+    min-height: 42px;
+    margin-inline: 3px;
+    padding-inline: 12px;
+}
+
+.nav-logout .btn-balalike-glass {
+    min-height: 42px;
+    padding: .45rem .65rem;
+}
+
+.reset-link.btn-balalike-glass {
+    min-height: 36px;
+    padding: .35rem .7rem;
+}
+
+.route-link.btn-balalike-glass {
+    text-decoration: none;
+}
+
+.walk-card,
+.publication-card,
+.feed-intro,
+.welcome,
+.member-note,
+.form-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .87), rgba(224, 240, 252, .73) 62%, rgba(255, 231, 224, .52));
+    border: 1px solid rgba(137, 174, 199, .43);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82),
+        0 10px 26px rgba(19, 41, 61, .075),
+        0 3px 11px rgba(246, 166, 141, .08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.walk-card,
+.publication-card { border-radius: 14px; }
+
+.feed-intro,
+.welcome { border-radius: 18px; }
+
+.member-note { border-radius: 14px; }
+
+@media (max-width: 430px) {
+    .btn-balalike-glass { min-height: 40px; padding: .5rem .72rem; font-size: .76rem; }
+    .nav-item.btn-balalike-glass { margin-inline: 2px; padding-inline: 9px; }
+    .nav-logout .btn-balalike-glass { padding-inline: .55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-balalike-glass { transition: none; }
+}

@@ -1,6 +1,20 @@
 from django import forms
 
-from .models import Balade, Publication
+from .models import Balade, ProfilUtilisateur, Publication
+
+
+class AvatarProfilForm(forms.ModelForm):
+    avatar = forms.ChoiceField(
+        choices=(('', 'Icône officielle Balalike'), *ProfilUtilisateur._meta.get_field('avatar').choices),
+        required=False,
+        widget=forms.RadioSelect,
+    )
+
+    class Meta:
+        model = ProfilUtilisateur
+        fields = ('avatar',)
+        labels = {'avatar': 'Choisir un avatar'}
+        widgets = {'avatar': forms.RadioSelect}
 
 
 class PublicationForm(forms.ModelForm):
@@ -8,7 +22,7 @@ class PublicationForm(forms.ModelForm):
         model = Publication
         fields = ('balade', 'texte', 'photo', 'description_photo')
         labels = {
-            'balade': 'Balade associée',
+            'balade': 'Balade associée (facultatif)',
             'texte': 'Votre texte',
             'photo': 'Photo',
             'description_photo': 'Description de la photo',

@@ -1,25 +1,41 @@
 {% load static %}
 <!doctype html>
 <html lang="fr">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102d38">
     <title>Le fil des promenades — Balalike</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'balades/images/logo-balalike.svg' %}" sizes="any">
     <link rel="stylesheet" href="{% static 'balades/social.css' %}">
+    <link rel="stylesheet" href="{% static 'balades/glass.css' %}">
 </head>
+
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="topbar">
         <div class="topbar-inner">
-            <a class="brand" href="{% url 'accueil' %}" aria-label="Balalike, catalogue des balades">
-                <span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span>
+            <a class="brand" href="{% url 'accueil' %}" aria-label="Balalike, accueil">
+                <img class="brand-logo" src="{% static 'balades/images/logo-balalike.svg' %}" alt="" width="40"
+                    height="40"><span>balalike<span class="brand-period">.</span></span>
             </a>
             <nav class="main-nav" aria-label="Navigation principale">
-                <a class="nav-item" href="{% url 'accueil' %}"><span class="nav-icon" aria-hidden="true">⌂</span><span>Les Balades</span></a>
-                <a class="nav-item nav-item-current" href="{% url 'fil' %}" aria-current="page"><span class="nav-icon" aria-hidden="true">◷</span><span>Le fil</span></a>
-                <a class="nav-item nav-create" href="{% url 'creer_publication' %}"><span aria-hidden="true">＋</span><span>Publier</span></a>
-                <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Déconnexion</button></form>
+                <a class="nav-item btn-balalike-glass" href="{% url 'catalogue' %}" aria-label="Les Balades">
+                    <img class="nav-icon-image" src="{% static 'balades/images/icon-balades.svg' %}" alt="">
+                </a>
+                <a class="nav-item btn-balalike-glass" href="{% url 'profil' %}" aria-label="Profil">
+                    <img class="profile-nav-icon" src="{% static 'balades/images/profile-icon.png' %}" alt="">
+                </a>
+                <a class="nav-item nav-create btn-balalike-glass" href="{% url 'creer_publication' %}"
+                    aria-label="Partager">
+                    <img class="nav-icon-image" src="{% static 'balades/images/icon-partager.svg' %}" alt="">
+                </a>
+                <form class="nav-logout" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}<button class="btn-balalike-glass" type="submit" aria-label="Déconnexion"><img
+                            class="nav-icon-image" src="{% static 'balades/images/icon-deconnexion.svg' %}"
+                            alt=""></button>
+                </form>
             </nav>
         </div>
     </header>
@@ -28,58 +44,71 @@
             <p class="eyebrow">CARNET DE LA COMMUNAUTÉ</p>
             <h1>Le fil des promenades<span class="brand-period">.</span></h1>
             <p>Des chemins vécus et racontés par les marcheurs.</p>
-            <a class="primary-link" href="{% url 'creer_publication' %}">Partager une balade <span aria-hidden="true">↗</span></a>
+            <a class="primary-link btn-balalike-glass" href="{% url 'creer_publication' %}">Partager une balade <span
+                    aria-hidden="true">↗</span></a>
         </header>
 
         <section class="post-feed" aria-label="Publications de la communauté">
             {% for publication in page %}
-                <article class="publication-card">
-                    <header class="publication-header">
-                        <span class="author-avatar" aria-hidden="true">{{ publication.auteur.username|slice:":1"|upper }}</span>
-                        <div class="author-info">
-                            <p class="author-name">{{ publication.auteur.username }}</p>
-                            <p class="post-date">{{ publication.creee_le|date:"j F Y à H:i" }}</p>
-                        </div>
-                    </header>
-                    <img class="publication-photo" src="{% url 'publication_photo' publication.pk %}" alt="{{ publication.description_photo }}" loading="lazy">
-                    <div class="publication-body">
-                        <p class="publication-text">{{ publication.texte|linebreaksbr }}</p>
-                        <div class="linked-walk">
-                            <div>
-                                <p class="eyebrow">BALADE ASSOCIÉE</p>
-                                <h2>{{ publication.balade.titre }}</h2>
-                            </div>
-                            <span class="walk-distance">{{ publication.balade.distance_km }} <small>km</small></span>
-                        </div>
-                        <p class="walk-location"><span aria-hidden="true">⌖</span> {{ publication.balade.commune }}</p>
-                        <a class="route-link" href="{{ publication.balade.lien_trace }}" target="_blank" rel="noopener noreferrer">
-                            Ouvrir le parcours <span aria-hidden="true">↗</span>
-                            <span class="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
-                        </a>
+            <article class="publication-card">
+                <header class="publication-header">
+                    <span class="author-avatar" aria-hidden="true">{{ publication.auteur.username|slice:":1"|upper
+                        }}</span>
+                    <div class="author-info">
+                        <p class="author-name">{{ publication.auteur.username }}</p>
+                        <p class="post-date">{{ publication.creee_le|date:"j F Y à H:i" }}</p>
                     </div>
-                </article>
-            {% empty %}
-                <div class="empty-state">
-                    <span aria-hidden="true">✳</span>
-                    <h2>Le fil est encore calme.</h2>
-                    <p>Partagez une photo et un récit liés à une balade validée pour lancer la conversation.</p>
-                    <a class="primary-link" href="{% url 'creer_publication' %}">Créer une publication <span aria-hidden="true">↗</span></a>
+                </header>
+                <img class="publication-photo" src="{% url 'publication_photo' publication.pk %}"
+                    alt="{{ publication.description_photo }}" loading="lazy">
+                <div class="publication-body">
+                    <p class="publication-text">{{ publication.texte|linebreaksbr }}</p>
+                    {% if publication.balade %}
+                    <div class="linked-walk">
+                        <div>
+                            <p class="eyebrow">BALADE ASSOCIÉE</p>
+                            <h2>{{ publication.balade.titre }}</h2>
+                        </div>
+                        <span class="walk-distance">{{ publication.balade.distance_km }} <small>km</small></span>
+                    </div>
+                    <p class="walk-location"><span aria-hidden="true">⌖</span> {{ publication.balade.commune }}</p>
+                    <a class="route-link btn-balalike-glass" href="{{ publication.balade.lien_trace }}" target="_blank"
+                        rel="noopener noreferrer">
+                        Ouvrir le parcours <span aria-hidden="true">↗</span>
+                        <span class="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
+                    </a>
+                    {% else %}
+                    <p class="personal-walk-label">Balade personnelle</p>
+                    {% endif %}
                 </div>
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <span aria-hidden="true">✳</span>
+                <h2>Le fil est encore calme.</h2>
+                <p>Partagez une photo et un récit, avec ou sans balade associée.</p>
+                <a class="primary-link btn-balalike-glass" href="{% url 'creer_publication' %}">Créer une publication
+                    <span aria-hidden="true">↗</span></a>
+            </div>
             {% endfor %}
         </section>
 
         {% if page.has_other_pages %}
-            <nav class="pagination" aria-label="Pages du fil">
-                {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}" rel="prev">← Plus récentes</a>{% endif %}
-                <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
-                {% if page.has_next %}<a href="?page={{ page.next_page_number }}" rel="next">Plus anciennes →</a>{% endif %}
-            </nav>
+        <nav class="pagination" aria-label="Pages du fil">
+            {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}" rel="prev">← Plus récentes</a>
+            {% endif %}
+            <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}<a href="?page={{ page.next_page_number }}" rel="next">Plus anciennes →</a>{% endif %}
+        </nav>
         {% endif %}
     </main>
     <footer class="site-footer">
-        <a class="brand" href="{% url 'accueil' %}"><span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span></a>
-        <p>Fait pour prendre le temps.</p>
-        <span class="footer-signoff">BRYANOS <span aria-hidden="true">✳</span></span>
+        <a class="brand" href="{% url 'accueil' %}"><img class="brand-logo"
+                src="{% static 'balades/images/logo-balalike.svg' %}" alt="" width="32" height="32"><span>balalike<span
+                    class="brand-period">.</span></span></a>
+        <p>Le Valalah etaient le paradis des vikings, Balalike serat le votre</p>
     </footer>
 </body>
+
 </html>
