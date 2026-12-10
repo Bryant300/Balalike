@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from balades.auth_views import BalalikeLoginView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('comptes/login/', BalalikeLoginView.as_view(), name='login'),
     path('comptes/', include('django.contrib.auth.urls')),
     path('', include('balades.urls')),
 ]
