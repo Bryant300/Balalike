@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d38">
+    <title>Créer un compte — Balalike</title>
+    <link rel="stylesheet" href="{% static 'balades/social.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <main id="contenu" class="auth-shell">
+        <a class="brand" href="{% url 'accueil' %}"><span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span></a>
+        <section class="form-card auth-card" aria-labelledby="page-title">
+            <p class="eyebrow">BIENVENUE DANS LA COMMUNAUTÉ</p>
+            <h1 id="page-title">Créer un compte<span class="brand-period">.</span></h1>
+            <p class="form-intro">Un compte vous permet de lire le fil et de partager vos promenades.</p>
+            <form method="post" class="publication-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+                {% for field in form %}
+                    <div class="form-field{% if field.errors %} field-invalid{% endif %}">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+                        {% if field.errors %}<div class="field-errors" role="alert">{{ field.errors }}</div>{% endif %}
+                    </div>
+                {% endfor %}
+                <button class="primary-button" type="submit">Créer mon compte <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="auth-switch">Déjà membre ? <a href="{% url 'login' %}">Se connecter</a></p>
+            <a class="back-link" href="{% url 'accueil' %}">← Voir les balades</a>
+        </section>
+    </main>
+</body>
+</html>

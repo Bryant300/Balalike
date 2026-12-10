@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d38">
+    <title>Partager une balade — Balalike</title>
+    <link rel="stylesheet" href="{% static 'balades/social.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'accueil' %}" aria-label="Balalike, catalogue des balades">
+                <span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a class="nav-item" href="{% url 'accueil' %}">Les Balades</a>
+                <a class="nav-item" href="{% url 'fil' %}">Le fil</a>
+                <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Déconnexion</button></form>
+            </nav>
+        </div>
+    </header>
+    <main id="contenu" class="social-shell compose-shell">
+        <div class="form-card">
+            <p class="eyebrow">UNE HISTOIRE DE CHEMIN</p>
+            <h1>Partager une balade<span class="brand-period">.</span></h1>
+            <p class="form-intro">Racontez votre sortie, ajoutez une photo et reliez-la à un parcours validé.</p>
+            {% if not has_balades %}
+                <p class="form-notice">Aucune balade validée n’est encore disponible pour associer à une publication.</p>
+            {% else %}
+                <form method="post" enctype="multipart/form-data" class="publication-form">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+                    {% for field in form %}
+                        <div class="form-field{% if field.errors %} field-invalid{% endif %}">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
+                            {% if field.errors %}<div class="field-errors" role="alert">{{ field.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <button class="primary-button" type="submit">Publier dans le fil <span aria-hidden="true">↗</span></button>
+                </form>
+            {% endif %}
+            <a class="back-link" href="{% url 'fil' %}">← Retour au fil</a>
+        </div>
+    </main>
+</body>
+</html>

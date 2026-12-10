@@ -1,5 +1,14 @@
-from django.shortcuts import render
-from .models import Balade
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
+from django.core.paginator import Paginator
+from django.http import FileResponse, Http404
+from django.views.decorators.http import require_GET
+from django.shortcuts import get_object_or_404, redirect, render
+from PIL import Image, UnidentifiedImageError
+
+from .forms import PublicationForm
+from .models import Balade, Publication
 
 
 def accueil(request):
@@ -28,3 +37,60 @@ def accueil(request):
         'commune': commune,
         'distance': distance,
     })
+
+
+@login_required
+def fil(request):
+    publications = Publication.objects.filter(
+        balade__statut=Balade.Statut.VALIDEE,
+    ).select_related('auteur', 'balade')
+    page = Paginator(publications, 12).get_page(request.GET.get('page'))
+    return render(request, 'balades/fil.html', {'page': page})
+
+
+@login_required
+def creer_publication(request):
+    form = PublicationForm(request.POST or None, request.FILES or None)
+    if request.method == 'POST' and form.is_valid():
+        publication = form.save(commit=False)
+        publication.auteur = request.user
+        publication.save()
+        return redirect('fil')
+    return render(request, 'balades/publication_form.html', {
+        'form': form,
+        'has_balades': form.fields['balade'].queryset.exists(),
+    })
+
+
+@login_required
+@require_GET
+def publication_photo(request, pk):
+    publication = get_object_or_404(
+        Publication.objects.filter(balade__statut=Balade.Statut.VALIDEE),
+        pk=pk,
+    )
+    try:
+        photo = publication.photo.open('rb')
+        with Image.open(photo) as image:
+            content_type = Image.MIME.get(image.format, 'application/octet-stream')
+        photo.seek(0)
+    except (OSError, UnidentifiedImageError) as error:
+        if 'photo' in locals():
+            photo.close()
+        raise Http404('Photo introuvable.') from error
+
+    response = FileResponse(photo, content_type=content_type)
+    response['Cache-Control'] = 'private, no-store'
+    response['X-Content-Type-Options'] = 'nosniff'
+    return response
+
+
+def inscription(request):
+    if request.user.is_authenticated:
+        return redirect('fil')
+    form = UserCreationForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect('fil')
+    return render(request, 'registration/inscription.html', {'form': form})

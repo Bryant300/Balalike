@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d38">
+    <title>Connexion — Balalike</title>
+    <link rel="stylesheet" href="{% static 'balades/social.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <main id="contenu" class="auth-shell">
+        <a class="brand" href="{% url 'accueil' %}"><span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span></a>
+        <section class="form-card auth-card" aria-labelledby="page-title">
+            <p class="eyebrow">RETROUVER LES CHEMINS PARTAGÉS</p>
+            <h1 id="page-title">Connexion<span class="brand-period">.</span></h1>
+            {% if form.errors %}<p class="form-errors" role="alert">Nom d’utilisateur ou mot de passe incorrect.</p>{% endif %}
+            <form method="post" class="publication-form">
+                {% csrf_token %}
+                <div class="form-field">
+                    <label for="id_username">Nom d’utilisateur</label>
+                    {{ form.username }}
+                </div>
+                <div class="form-field">
+                    <label for="id_password">Mot de passe</label>
+                    {{ form.password }}
+                </div>
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                <button class="primary-button" type="submit">Se connecter <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="auth-switch">Pas encore membre ? <a href="{% url 'inscription' %}">Créer un compte</a></p>
+            <a class="back-link" href="{% url 'accueil' %}">← Voir les balades</a>
+        </section>
+    </main>
+</body>
+</html>

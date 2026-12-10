@@ -10,94 +10,115 @@
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <header class="site-header">
-        <a class="brand" href="{% url 'accueil' %}" aria-label="Balalike, accueil">
-            <span class="brand-mark" aria-hidden="true">B</span>
-            <span>balalike<span class="brand-period">.</span></span>
-        </a>
-        <nav class="site-nav" aria-label="Navigation principale">
-            <a class="nav-current" href="#catalogue" aria-current="page">Les Balades</a>
-            <span class="nav-note">Le grand air, près de chez vous</span>
-        </nav>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'accueil' %}" aria-label="Balalike, accueil">
+                <span class="brand-mark" aria-hidden="true">B</span>
+                <span>balalike<span class="brand-period">.</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a class="nav-item nav-item-current" href="#catalogue" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">⌂</span><span>Les Balades</span>
+                </a>
+                {% if user.is_authenticated %}
+                    <a class="nav-item" href="{% url 'fil' %}"><span class="nav-icon" aria-hidden="true">◷</span><span>Le fil</span></a>
+                    <a class="nav-item" href="{% url 'creer_publication' %}"><span class="nav-icon" aria-hidden="true">＋</span><span>Publier</span></a>
+                    <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Déconnexion</button></form>
+                {% else %}
+                    <span class="nav-item nav-item-locked" aria-label="Fil de publications réservé aux membres connectés">
+                        <span class="nav-icon" aria-hidden="true">◷</span><span>Le fil</span><span class="lock-label">Membres</span>
+                    </span>
+                    <a class="nav-item nav-auth-link" href="{% url 'login' %}">Connexion</a>
+                    <a class="nav-item nav-join-link" href="{% url 'inscription' %}">Créer un compte</a>
+                {% endif %}
+            </nav>
+            <p class="topbar-note"><span aria-hidden="true">✳</span> Marcher nous rapproche</p>
+        </div>
     </header>
 
-    <main id="contenu">
-        <section class="intro" aria-labelledby="page-title">
-            <div class="intro-copy">
-                <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> CARNET DE PROMENADES</p>
-                <h1 id="page-title">Prenez le <em>chemin</em><br>qui vous ressemble.</h1>
-                <p class="intro-text">Des itinéraires choisis pour ralentir, respirer et découvrir les environs autrement.</p>
-                <a class="text-link" href="#catalogue">Explorer les balades <span aria-hidden="true">↓</span></a>
+    <main id="contenu" class="page-shell">
+        <section class="welcome" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">LE CARNET DE LA COMMUNAUTÉ</p>
+                <h1 id="page-title">Les Balades<span class="brand-period">.</span></h1>
+                <p>Des chemins approuvés par la communauté, prêts à être parcourus à votre rythme.</p>
             </div>
-            <div class="intro-aside" aria-label="Balades sélectionnées avec soin">
-                <span class="aside-star" aria-hidden="true">✳</span>
-                <p>Un pas après l’autre.</p>
-                <span class="aside-caption">LE BON RYTHME EST LE VÔTRE</span>
-            </div>
+            <aside class="member-note" aria-label="Information sur le fil de publications">
+                <span class="member-note-mark" aria-hidden="true">✳</span>
+                <p><strong>Le fil de la communauté</strong><br>Publications et profils sont réservés aux membres connectés.</p>
+            </aside>
         </section>
 
-        <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">VOTRE PROCHAINE ÉCHAPPÉE</p>
-                    <h2 id="catalogue-title">Les Balades<span class="brand-period">.</span></h2>
+        <section class="walk-feed" id="catalogue" aria-labelledby="feed-title" aria-live="polite">
+                <div class="feed-heading">
+                    <div>
+                        <p class="eyebrow">À DÉCOUVRIR PRÈS DE CHEZ VOUS</p>
+                        <h2 id="feed-title">Les chemins partagés</h2>
+                    </div>
+                    <span class="feed-badge"><span aria-hidden="true">●</span> Balades validées</span>
                 </div>
-                <p class="section-note">Le catalogue des itinéraires validés par la communauté.</p>
-            </div>
 
-            <div class="catalogue-layout">
-                <aside class="filter-panel" aria-labelledby="filter-title">
-                    <p class="filter-kicker">AFFINER LA RECHERCHE</p>
-                    <h3 id="filter-title">Votre prochaine sortie</h3>
-                    <form method="get" action="{% url 'accueil' %}">
-                        <div class="field">
-                            <label for="commune">Commune</label>
-                            <input id="commune" type="search" name="commune" value="{{ commune }}" placeholder="Ex. Namur" autocomplete="address-level2">
-                        </div>
-                        <div class="field">
-                            <label for="distance">Distance</label>
-                            <select id="distance" name="distance">
-                                <option value="" {% if not distance %}selected{% endif %}>Toutes les distances</option>
-                                <option value="lt5" {% if distance == 'lt5' %}selected{% endif %}>Moins de 5 km</option>
-                                <option value="5-10" {% if distance == '5-10' %}selected{% endif %}>5 à moins de 10 km</option>
-                                <option value="10-15" {% if distance == '10-15' %}selected{% endif %}>10 à moins de 15 km</option>
-                                <option value="gte15" {% if distance == 'gte15' %}selected{% endif %}>15 km et plus</option>
-                            </select>
-                        </div>
-                        <button class="submit-button" type="submit">Afficher les balades <span aria-hidden="true">↗</span></button>
-                        {% if commune or distance %}<a class="reset-link" href="{% url 'accueil' %}">Effacer les filtres</a>{% endif %}
-                    </form>
-                    <p class="filter-footnote">Les résultats affichés sont des parcours validés.</p>
-                </aside>
+                {% for balade in balades %}
+                    <article class="walk-card">
+                        <header class="post-header">
+                            <span class="author-avatar" aria-hidden="true">{{ balade.auteur.username|slice:":1"|upper }}</span>
+                            <div class="author-info">
+                                <p class="author-name">{{ balade.auteur.username }}</p>
+                <p class="post-context">parcours validé <span aria-hidden="true">·</span> {{ balade.creee_le|date:"j F Y" }}</p>
+                            </div>
+                            <span class="validated-mark" aria-label="Balade validée">✓</span>
+                        </header>
 
-                <div class="results" aria-live="polite">
-                    <p class="results-label">ITINÉRAIRES À DÉCOUVRIR</p>
-                    {% for balade in balades %}
-                        <article class="walk-card">
-                            <div class="card-topline">
-                                <span class="card-index">BALADE {{ forloop.counter|stringformat:"02d" }}</span>
+                        <div class="post-content">
+                            <div class="post-title-row">
+                                <div>
+                                    <p class="post-kicker">PARCOURS VALIDÉ</p>
+                                    <h3>{{ balade.titre }}</h3>
+                                </div>
                                 <span class="card-distance">{{ balade.distance_km }} <span>km</span></span>
                             </div>
-                            <h3>{{ balade.titre }}</h3>
-                            <p class="card-location"><span aria-hidden="true">⌖</span> {{ balade.commune }}</p>
                             <p class="card-description">{{ balade.description }}</p>
-                            <a class="route-link" href="{{ balade.lien_trace }}" target="_blank" rel="noopener noreferrer">
-                                Ouvrir le parcours <span aria-hidden="true">↗</span>
-                                <span class="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
-                            </a>
-                        </article>
-                    {% empty %}
-                        <div class="empty-state">
-                            <span aria-hidden="true">✳</span>
-                            <h3>Pas de chemin trouvé… pour l’instant.</h3>
-                            <p>Aucune balade validée ne correspond à ces filtres. Essayez une autre commune ou une autre distance.</p>
-                            {% if commune or distance %}<a class="text-link" href="{% url 'accueil' %}">Voir toutes les balades</a>{% endif %}
+                            <div class="post-meta">
+                                <span class="location-chip"><span aria-hidden="true">⌖</span> {{ balade.commune }}</span>
+                                <a class="route-link" href="{{ balade.lien_trace }}" target="_blank" rel="noopener noreferrer">
+                                    Ouvrir le parcours <span aria-hidden="true">↗</span>
+                                    <span class="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
+                                </a>
+                            </div>
                         </div>
-                    {% endfor %}
-                </div>
-            </div>
+                    </article>
+                {% empty %}
+                    <div class="empty-state">
+                        <span aria-hidden="true">✳</span>
+                        <h3>Le prochain chemin reste à trouver.</h3>
+                        <p>Aucune balade validée ne correspond à cette recherche. Essayez une autre commune ou une autre distance.</p>
+                        {% if commune or distance %}<a class="route-link" href="{% url 'accueil' %}">Voir toutes les balades</a>{% endif %}
+                    </div>
+                {% endfor %}
         </section>
     </main>
+
+    <form class="search-dock" method="get" action="{% url 'accueil' %}" aria-labelledby="search-title">
+        <div class="search-dock-inner">
+            <h2 id="search-title" class="visually-hidden">Rechercher dans les balades validées</h2>
+            <div class="dock-field">
+                <label for="commune">Commune</label>
+                <input id="commune" type="search" name="commune" value="{{ commune }}" placeholder="Toutes les communes" autocomplete="address-level2">
+            </div>
+            <div class="dock-field">
+                <label for="distance">Distance</label>
+                <select id="distance" name="distance">
+                    <option value="" {% if not distance %}selected{% endif %}>Toutes les distances</option>
+                    <option value="lt5" {% if distance == 'lt5' %}selected{% endif %}>Moins de 5 km</option>
+                    <option value="5-10" {% if distance == '5-10' %}selected{% endif %}>5 à moins de 10 km</option>
+                    <option value="10-15" {% if distance == '10-15' %}selected{% endif %}>10 à moins de 15 km</option>
+                    <option value="gte15" {% if distance == 'gte15' %}selected{% endif %}>15 km et plus</option>
+                </select>
+            </div>
+            <button class="submit-button" type="submit">Rechercher <span aria-hidden="true">↗</span></button>
+            {% if commune or distance %}<a class="reset-link" href="{% url 'accueil' %}">Effacer</a>{% endif %}
+        </div>
+    </form>
 
     <footer class="site-footer">
         <a class="brand footer-brand" href="{% url 'accueil' %}"><span class="brand-mark" aria-hidden="true">B</span><span>balalike<span class="brand-period">.</span></span></a>
