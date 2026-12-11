@@ -40,7 +40,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav-item-current { color: var(--fjord-deep); font-weight: 700; }
 .nav-item-current::after { position: absolute; right: 14px; bottom: 0; left: 14px; height: 3px; background: var(--amber); border-radius: 3px 3px 0 0; content: ''; }
 .nav-icon { font-size: 1.15rem; line-height: 1; }
-.nav-icon-image { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
+.nav-icon-image, .profile-nav-icon { width: 20px; height: 20px; display: block; flex: 0 0 auto; object-fit: contain; border-radius: 50%; }
 .nav-item-locked { cursor: default; }
 .lock-label { padding: 2px 6px; color: #80602d; background: #f3e7d4; border-radius: 99px; font-size: .61rem; font-weight: 700; }
 .nav-logout { display: flex; align-items: center; margin: 0 0 0 4px; }
