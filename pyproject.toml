@@ -1,2 +1,16 @@
+[project]
+name = "balalike"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "asgiref==3.13.0",
+    "Django==5.2.20",
+    "Pillow==13.0.0",
+    "psycopg[binary]>=3.1.8,<4",
+    "python-dotenv==1.2.4",
+    "sqlparse==0.6.1",
+    "tzdata==2026.6",
+]
+
 [tool.vercel.scripts]
 build = 'if [ -n "$DATABASE_URL_UNPOOLED" ]; then DATABASE_URL="$DATABASE_URL_UNPOOLED" python manage.py migrate --noinput; else python manage.py migrate --noinput; fi'
