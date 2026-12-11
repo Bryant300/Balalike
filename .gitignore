@@ -8,3 +8,4 @@ media/
 .vercel
 .env.vercel
 .vscode/
+.env*
