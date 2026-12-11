@@ -82,7 +82,7 @@
                 <div class="profile-publications">
                     {% for publication in publications %}
                     <article class="publication-card profile-publication">
-                        <img class="publication-photo" src="{% url 'publication_photo' publication.pk %}"
+                        <img class="publication-photo" src="{{ publication.photo.url }}"
                             alt="{{ publication.description_photo }}" loading="lazy">
                         <div class="publication-body">
                             <p class="post-date">{{ publication.creee_le|date:"j F Y" }}</p>

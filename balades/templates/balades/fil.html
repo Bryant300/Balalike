@@ -59,7 +59,7 @@
                         <p class="post-date">{{ publication.creee_le|date:"j F Y à H:i" }}</p>
                     </div>
                 </header>
-                <img class="publication-photo" src="{% url 'publication_photo' publication.pk %}"
+                <img class="publication-photo" src="{{ publication.photo.url }}"
                     alt="{{ publication.description_photo }}" loading="lazy">
                 <div class="publication-body">
                     <p class="publication-text">{{ publication.texte|linebreaksbr }}</p>
