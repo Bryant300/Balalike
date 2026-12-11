@@ -38,7 +38,26 @@ ALLOWED_HOSTS.extend(
     for host in os.environ.get("ALLOWED_HOSTS", "").split(",")
     if host.strip()
 )
+
+for vercel_variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    vercel_host = os.environ.get(vercel_variable, "").strip()
+    if vercel_host:
+        vercel_host = vercel_host.removeprefix("https://").removeprefix("http://").split("/", 1)[0]
+        ALLOWED_HOSTS.append(vercel_host)
+
 ALLOWED_HOSTS = list(dict.fromkeys(ALLOWED_HOSTS))
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+for vercel_variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    vercel_host = os.environ.get(vercel_variable, "").strip()
+    if vercel_host:
+        vercel_host = vercel_host.removeprefix("https://").removeprefix("http://").split("/", 1)[0]
+        CSRF_TRUSTED_ORIGINS.append(f"https://{vercel_host}")
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(CSRF_TRUSTED_ORIGINS))
 
 # Application definition
 
