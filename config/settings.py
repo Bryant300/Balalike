@@ -29,6 +29,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "balalike-one.vercel.app",
+    "balalike.vercel.app",
 ]
 ALLOWED_HOSTS.extend(
     host.strip()
