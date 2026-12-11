@@ -5,4 +5,5 @@ psycopg[binary]>=3.1.8,<4
 python-dotenv==1.2.4
 sqlparse==0.6.1
 tzdata==2026.6
+vercel-blob==0.6.2
 whitenoise==6.11.0

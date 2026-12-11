@@ -159,9 +159,25 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+if os.environ.get('BLOB_READ_WRITE_TOKEN') or os.environ.get('BLOB_STORE_ID'):
+    default_storage = 'balades.storage.VercelBlobStorage'
+    default_storage_options = {}
+else:
+    default_storage = 'django.core.files.storage.FileSystemStorage'
+    default_storage_options = {'location': MEDIA_ROOT, 'base_url': MEDIA_URL}
+
+STORAGES = {
+    'default': {
+        'BACKEND': default_storage,
+        'OPTIONS': default_storage_options,
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'accueil'
 LOGOUT_REDIRECT_URL = 'accueil'
