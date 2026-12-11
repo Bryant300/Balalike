@@ -65,7 +65,12 @@ class Publication(models.Model):
     )
     auteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='publications')
     texte = models.TextField(max_length=1200)
-    photo = models.ImageField(upload_to=publication_photo_path, validators=[validate_photo_size])
+    # Vercel Blob URLs are longer than Django's ImageField default (100 chars).
+    photo = models.ImageField(
+        upload_to=publication_photo_path,
+        max_length=500,
+        validators=[validate_photo_size],
+    )
     description_photo = models.CharField(max_length=180)
     creee_le = models.DateTimeField(auto_now_add=True)
 
