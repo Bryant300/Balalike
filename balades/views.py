@@ -8,16 +8,9 @@ from django.views.decorators.http import require_GET
 from django.shortcuts import get_object_or_404, redirect, render
 from PIL import Image, UnidentifiedImageError
 
+from .avatar import AVATAR_IMAGES, PROFILE_ICON, avatar_image
 from .forms import AvatarProfilForm, PublicationForm
 from .models import AVATAR_CHOICES, Balade, ProfilUtilisateur, Publication
-
-
-AVATAR_IMAGES = {
-    'avatar_1': 'balades/images/avatars/Gemini_Generated_Image_dy95jcdy95jcdy95.jpeg',
-    'avatar_2': 'balades/images/avatars/Gemini_Generated_Image_dy95jcdy95jcdy95 (1).jpeg',
-    'avatar_3': 'balades/images/avatars/Gemini_Generated_Image_dy95jcdy95jcdy95 (2).jpeg',
-}
-PROFILE_ICON = 'balades/images/profile-icon.png'
 
 
 def catalogue(request):
@@ -59,8 +52,11 @@ def accueil(request):
 def fil(request):
     publications = Publication.objects.filter(
         Q(balade__isnull=True) | Q(balade__statut=Balade.Statut.VALIDEE),
-    ).select_related('auteur', 'balade')
+    ).select_related('auteur', 'auteur__profil_balalike', 'balade')
     page = Paginator(publications, 12).get_page(request.GET.get('page'))
+    for publication in page.object_list:
+        profil = getattr(publication.auteur, 'profil_balalike', None)
+        publication.author_avatar = avatar_image(profil.avatar if profil else '')
     return render(request, 'balades/fil.html', {'page': page})
 
 
@@ -124,6 +120,8 @@ def publication_photo(request, pk):
         ),
         pk=pk,
     )
+    if not publication.photo:
+        raise Http404('Photo introuvable.')
     try:
         photo = publication.photo.open('rb')
         with Image.open(photo) as image:

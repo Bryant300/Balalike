@@ -42,7 +42,7 @@ class PublicationForm(forms.ModelForm):
         self.fields['balade'].queryset = Balade.objects.filter(statut=Balade.Statut.VALIDEE)
 
     def clean_photo(self):
-        photo = self.cleaned_data['photo']
-        if photo.image.format not in {'JPEG', 'PNG', 'WEBP'}:
+        photo = self.cleaned_data.get('photo')
+        if photo and photo.image.format not in {'JPEG', 'PNG', 'WEBP'}:
             raise forms.ValidationError('Choisissez une image JPG, PNG ou WebP.')
         return photo

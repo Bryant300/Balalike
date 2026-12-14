@@ -22,8 +22,11 @@
                 <a class="nav-item btn-balalike-glass" href="{% url 'catalogue' %}" aria-label="Les Balades">
                     <img class="nav-icon-image" src="{% static 'balades/images/icon-balades.svg' %}" alt="">
                 </a>
+                <a class="nav-item btn-balalike-glass" href="{% url 'fil' %}" aria-label="Accueil">
+                    <img class="nav-icon-image" src="{% static 'balades/images/icon-home.svg' %}" alt="">
+                </a>
                 <a class="nav-item btn-balalike-glass" href="{% url 'profil' %}" aria-current="page" aria-label="Profil">
-                    <img class="profile-nav-icon" src="{% static 'balades/images/profile-icon.png' %}" alt="">
+                    <img class="profile-nav-icon" src="{% static profile_icon %}" alt="">
                 </a>
                 <a class="nav-item nav-create btn-balalike-glass" href="{% url 'creer_publication' %}" aria-label="Partager">
                     <img class="nav-icon-image" src="{% static 'balades/images/icon-partager.svg' %}" alt="">
@@ -82,8 +85,10 @@
                 <div class="profile-publications">
                     {% for publication in publications %}
                     <article class="publication-card profile-publication">
+                        {% if publication.photo %}
                         <img class="publication-photo" src="{{ publication.photo.url }}"
                             alt="{{ publication.description_photo }}" loading="lazy">
+                        {% endif %}
                         <div class="publication-body">
                             <p class="post-date">{{ publication.creee_le|date:"j F Y" }}</p>
                             <p class="publication-text">{{ publication.texte|linebreaksbr }}</p>

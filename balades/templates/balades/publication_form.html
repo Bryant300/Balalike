@@ -21,8 +21,11 @@
                 <a class="nav-item btn-balalike-glass" href="{% url 'catalogue' %}" aria-label="Les Balades">
                     <img class="nav-icon-image" src="{% static 'balades/images/icon-balades.svg' %}" alt="">
                 </a>
+                <a class="nav-item btn-balalike-glass" href="{% url 'fil' %}" aria-label="Accueil">
+                    <img class="nav-icon-image" src="{% static 'balades/images/icon-home.svg' %}" alt="">
+                </a>
                 <a class="nav-item btn-balalike-glass" href="{% url 'profil' %}" aria-label="Profil">
-                    <img class="profile-nav-icon" src="{% static 'balades/images/profile-icon.png' %}" alt="">
+                    <img class="profile-nav-icon" src="{% static profile_icon %}" alt="">
                 </a>
                 <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button
                         class="btn-balalike-glass" type="submit" aria-label="Déconnexion"><img class="nav-icon-image"

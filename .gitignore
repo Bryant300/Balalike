@@ -9,3 +9,4 @@ media/
 .env.vercel
 .vscode/
 .env*
+.env.remote

@@ -70,8 +70,9 @@ class Publication(models.Model):
         upload_to=publication_photo_path,
         max_length=500,
         validators=[validate_photo_size],
+        blank=True,
     )
-    description_photo = models.CharField(max_length=180)
+    description_photo = models.CharField(max_length=180, blank=True, default='')
     creee_le = models.DateTimeField(auto_now_add=True)
 
     class Meta:

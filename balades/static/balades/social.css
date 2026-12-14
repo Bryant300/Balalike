@@ -50,7 +50,7 @@ h1 { margin: 4px 0; color: var(--deep); font-size: clamp(2rem, 5vw, 2.8rem); lin
 .primary-link:hover, .primary-button:hover { background: #f2c985; }
 .publication-card { overflow: hidden; margin-bottom: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 5px 16px 5px 5px; box-shadow: 0 5px 20px rgba(16,45,56,.045); }
 .publication-header { min-height: 68px; display: flex; align-items: center; gap: 11px; padding: 12px 17px; }
-.author-avatar { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; color: var(--white); background: var(--fjord); border: 2px solid #e7d3b3; border-radius: 50%; font: 1rem var(--serif); }
+.author-avatar { width: 38px; height: 38px; flex: 0 0 auto; object-fit: cover; background: var(--fjord); border: 2px solid #e7d3b3; border-radius: 50%; }
 .author-info { min-width: 0; }
 .author-name { overflow: hidden; margin: 0; color: var(--deep); font-size: .8rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
 .post-date { margin: 1px 0 0; color: var(--muted); font-size: .66rem; }
@@ -134,7 +134,7 @@ h1 { margin: 4px 0; color: var(--deep); font-size: clamp(2rem, 5vw, 2.8rem); lin
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .profile-shell { width: min(900px, calc(100% - 32px)); }
-.profile-nav-icon { width: 22px; height: 22px; display: block; object-fit: contain; border-radius: 50%; }
+.profile-nav-icon { width: 28px; height: 28px; display: block; object-fit: cover; border-radius: 50%; }
 .profile-layout { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); align-items: start; gap: 20px; }
 .profile-avatar-card { min-width: 0; }
 .profile-avatar-current { display: grid; justify-items: center; gap: 8px; margin-bottom: 20px; text-align: center; }

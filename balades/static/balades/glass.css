@@ -64,6 +64,17 @@
     padding-inline: 12px;
 }
 
+.nav-item-current.btn-balalike-glass {
+    border-color: transparent;
+}
+
+.nav-item-current.btn-balalike-glass::after {
+    display: none !important;
+    content: none !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
 .nav-logout .btn-balalike-glass {
     min-height: 42px;
     padding: .45rem .65rem;
