@@ -49,7 +49,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .topbar-note { margin: 0; color: var(--muted); font-family: var(--serif); font-size: .9rem; }
 .topbar-note span { margin-right: 5px; color: var(--amber); }
 .page-shell { width: min(1000px, calc(100% - 40px)); margin-inline: auto; }
-.welcome { min-height: 190px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 34px 30px; }
+.welcome { min-height: 190px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px 24px 30px; }
 .eyebrow, .post-kicker, .footer-signoff { margin: 0; color: var(--muted); font-size: .63rem; font-weight: 750; letter-spacing: .15em; }
 .welcome .eyebrow { color: var(--fjord); }
 h1, .feed-heading h2, .empty-state h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.04em; }
@@ -113,7 +113,7 @@ h1 { margin: 5px 0 3px; color: var(--fjord-deep); font-size: clamp(2.35rem, 4vw,
     .nav-item { gap: 6px; padding-inline: 9px; font-size: .76rem; }
     .nav-item-current::after { right: 8px; left: 8px; }
     .topbar-note { display: none; }
-    .welcome { min-height: auto; align-items: start; flex-direction: column; gap: 16px; padding-block: 28px 22px; }
+    .welcome { min-height: auto; align-items: start; flex-direction: column; gap: 16px; padding: 28px 16px 22px; }
     .member-note { max-width: none; }
     .search-dock-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .submit-button, .reset-link { grid-column: 1 / -1; }
