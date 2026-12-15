@@ -129,8 +129,14 @@
             <h2 id="search-title" class="visually-hidden">Rechercher dans les balades validées</h2>
             <div class="dock-field">
                 <label for="commune">Commune</label>
-                <input id="commune" type="search" name="commune" value="{{ commune }}" placeholder="Toutes les communes"
-                    autocomplete="address-level2">
+                <select id="commune" name="commune">
+                    <option value="" {% if not commune %}selected{% endif %}>Toutes les communes</option>
+                    {% for commune_disponible in communes %}
+                    <option value="{{ commune_disponible }}" {% if commune == commune_disponible %}selected{% endif %}>
+                        {{ commune_disponible }}
+                    </option>
+                    {% endfor %}
+                </select>
             </div>
             <div class="dock-field">
                 <label for="distance">Distance</label>

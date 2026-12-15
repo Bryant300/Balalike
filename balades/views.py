@@ -15,6 +15,12 @@ from .models import AVATAR_CHOICES, Balade, ProfilUtilisateur, Publication
 
 def catalogue(request):
     balades = Balade.objects.filter(statut=Balade.Statut.VALIDEE)
+    communes = (
+        balades
+        .values_list('commune', flat=True)
+        .distinct()
+        .order_by('commune')
+    )
     commune = request.GET.get('commune', '').strip()
     distance = request.GET.get('distance', '').strip()
     if commune:
@@ -36,6 +42,7 @@ def catalogue(request):
                 distance = ''
     return render(request, 'balades/accueil.html', {
         'balades': balades,
+        'communes': communes,
         'commune': commune,
         'distance': distance,
     })

@@ -148,6 +148,31 @@ class BaladePhotoTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '<option value="lt5" selected>')
 
+    def test_catalogue_commune_filter_lists_only_validated_communes(self):
+        user = get_user_model().objects.create_user(username='commune-user')
+        for commune, statut in (
+            ('Liège', Balade.Statut.VALIDEE),
+            ('Liège', Balade.Statut.VALIDEE),
+            ('Namur', Balade.Statut.EN_ATTENTE),
+            ('Arlon', Balade.Statut.REFUSEE),
+        ):
+            Balade.objects.create(
+                titre=f'Balade {commune} {statut}',
+                description='Une balade de test.',
+                commune=commune,
+                distance_km='10.00',
+                lien_trace='https://example.com/trace',
+                auteur=user,
+                statut=statut,
+            )
+
+        response = self.client.get('/balades/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context['communes']), ['Liège'])
+        self.assertContains(response, '<select id="commune" name="commune">')
+        self.assertContains(response, 'Toutes les communes')
+
 
 class VercelBlobStorageTests(TestCase):
     @patch('vercel.blob.sync.head_blob')
