@@ -111,17 +111,17 @@ class PublicationPhotoTests(TestCase):
         self.assertFalse(Publication.objects.filter(auteur=self.user).exists())
 
 
-class BaladePhotoTests(TestCase):
-    @override_settings(
-        STORAGES={
-            'default': {
-                'BACKEND': 'django.core.files.storage.FileSystemStorage',
-            },
-            'staticfiles': {
-                'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
-            },
+@override_settings(
+    STORAGES={
+        'default': {
+            'BACKEND': 'django.core.files.storage.FileSystemStorage',
         },
-    )
+        'staticfiles': {
+            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+        },
+    },
+)
+class BaladePhotoTests(TestCase):
     def test_balade_photo_is_rendered_in_catalogue(self):
         user = get_user_model().objects.create_user(username='balade-user')
         Balade.objects.create(
@@ -140,6 +140,12 @@ class BaladePhotoTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'class="walk-photo"')
         self.assertContains(response, '/media/balades/test-photo.jpeg')
+
+    def test_catalogue_distance_filter_renders(self):
+        response = self.client.get('/balades/', {'distance': 'lt5'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<option value="lt5" selected>')
 
 
 class VercelBlobStorageTests(TestCase):
