@@ -37,6 +37,11 @@ class VercelBlobStorage(Storage):
     def exists(self, name):
         return False
 
+    def size(self, name):
+        from vercel.blob import sync as blob
+
+        return blob.head_blob(name).size
+
     def delete(self, name):
         from vercel.blob import sync as blob
 

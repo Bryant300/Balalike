@@ -1,8 +1,11 @@
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 
 from .models import ProfilUtilisateur, Publication
+from .storage import VercelBlobStorage
 
 
 @override_settings(
@@ -106,3 +109,14 @@ class PublicationPhotoTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Téléversez une image valide')
         self.assertFalse(Publication.objects.filter(auteur=self.user).exists())
+
+
+class VercelBlobStorageTests(TestCase):
+    @patch('vercel.blob.sync.head_blob')
+    def test_size_returns_blob_metadata_size(self, head_blob):
+        head_blob.return_value.size = 1234
+
+        size = VercelBlobStorage().size('https://example.com/photo.jpeg')
+
+        self.assertEqual(size, 1234)
+        head_blob.assert_called_once_with('https://example.com/photo.jpeg')
