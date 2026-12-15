@@ -133,11 +133,25 @@
             <div class="dock-field">
                 <label for="distance">Distance</label>
                 <select id="distance" name="distance">
-                    <option value="" {% if not distance %}selected{% endif %}>Toutes les distances</option>
-                    <option value="lt5" {% if distance=="lt5" %}selected{% endif %}>Moins de 5 km</option>
-                    <option value="5-10" {% if distance=="5-10" %}selected{% endif %}>5 à moins de 10 km</option>
-                    <option value="10-15" {% if distance=="10-15" %}selected{% endif %}>10 à moins de 15 km</option>
-                    <option value="gte15" {% if distance=="gte15" %}selected{% endif %}>15 km et plus</option>
+                    <option value="" {% if not distance %}selected{% endif %}>
+                        Toutes les distances
+                    </option>
+
+                    <option value="lt5" {% if distance=='lt5' %}selected{% endif %}>
+                        Moins de 5 km
+                    </option>
+
+                    <option value="5-10" {% if distance=='5-10' %}selected{% endif %}>
+                        5 à moins de 10 km
+                    </option>
+
+                    <option value="10-15" {% if distance=='10-15' %}selected{% endif %}>
+                        10 à moins de 15 km
+                    </option>
+
+                    <option value="gte15" {% if distance=='gte15' %}selected{% endif %}>
+                        15 km et plus
+                    </option>
                 </select>
             </div>
             <button class="submit-button btn-balalike-glass" type="submit">Rechercher <span
