@@ -87,6 +87,9 @@
                     <span class="validated-mark" aria-label="Balade validée">✓</span>
                 </header>
 
+                {% if balade.photo %}
+                <img class="walk-photo" src="{{ balade.photo.url }}" alt="{{ balade.titre }}" loading="lazy">
+                {% endif %}
                 <div class="post-content">
                     <div class="post-title-row">
                         <div>

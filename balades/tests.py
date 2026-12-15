@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 
-from .models import ProfilUtilisateur, Publication
+from .models import Balade, ProfilUtilisateur, Publication
 from .storage import VercelBlobStorage
 
 
@@ -109,6 +109,37 @@ class PublicationPhotoTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Téléversez une image valide')
         self.assertFalse(Publication.objects.filter(auteur=self.user).exists())
+
+
+class BaladePhotoTests(TestCase):
+    @override_settings(
+        STORAGES={
+            'default': {
+                'BACKEND': 'django.core.files.storage.FileSystemStorage',
+            },
+            'staticfiles': {
+                'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+            },
+        },
+    )
+    def test_balade_photo_is_rendered_in_catalogue(self):
+        user = get_user_model().objects.create_user(username='balade-user')
+        Balade.objects.create(
+            titre='Balade avec photo',
+            description='Une balade illustrée.',
+            commune='Liège',
+            distance_km='10.00',
+            lien_trace='https://example.com/trace',
+            auteur=user,
+            statut=Balade.Statut.VALIDEE,
+            photo='balades/test-photo.jpeg',
+        )
+
+        response = self.client.get('/balades/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'class="walk-photo"')
+        self.assertContains(response, '/media/balades/test-photo.jpeg')
 
 
 class VercelBlobStorageTests(TestCase):

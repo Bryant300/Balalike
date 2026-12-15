@@ -33,6 +33,13 @@ def publication_photo_path(instance, filename):
     return f'publications/{uuid.uuid4().hex}{extension}'
 
 
+def balade_photo_path(instance, filename):
+    extension = Path(filename).suffix.lower()
+    if extension not in {'.jpg', '.jpeg', '.png', '.webp'}:
+        extension = ''
+    return f'balades/{uuid.uuid4().hex}{extension}'
+
+
 class Balade(models.Model):
     class Statut(models.TextChoices):
         EN_ATTENTE = 'en_attente', 'En attente'
@@ -44,6 +51,12 @@ class Balade(models.Model):
     commune = models.CharField(max_length=100)
     distance_km = models.DecimalField(max_digits=6, decimal_places=2)
     lien_trace = models.URLField()
+    photo = models.ImageField(
+        upload_to=balade_photo_path,
+        max_length=500,
+        validators=[validate_photo_size],
+        blank=True,
+    )
     auteur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='balades_proposees')
     statut = models.CharField(max_length=12, choices=Statut.choices, default=Statut.EN_ATTENTE)
     creee_le = models.DateTimeField(auto_now_add=True)

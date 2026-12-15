@@ -73,6 +73,7 @@ h1 { margin: 5px 0 3px; color: var(--fjord-deep); font-size: clamp(2.35rem, 4vw,
 .feed-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; color: var(--fjord); background: var(--fjord-pale); border-radius: 99px; font-size: .65rem; font-weight: 700; }
 .feed-badge span { color: #739c82; font-size: .56rem; }
 .walk-card { overflow: hidden; margin-bottom: 18px; background: var(--white); border: 1px solid var(--line); border-radius: 6px 15px 6px 6px; box-shadow: 0 5px 20px rgba(16, 45, 56, .045); }
+.walk-photo { width: 100%; height: 260px; display: block; object-fit: cover; }
 .post-header { min-height: 69px; display: flex; align-items: center; gap: 11px; padding: 12px 17px; }
 .author-avatar { width: 37px; height: 37px; flex: 0 0 auto; display: grid; place-items: center; color: var(--white); background: var(--fjord); border: 2px solid #e7d3b3; border-radius: 50%; font-family: var(--serif); font-size: 1rem; }
 .author-info { min-width: 0; flex: 1; }
@@ -118,6 +119,7 @@ h1 { margin: 5px 0 3px; color: var(--fjord-deep); font-size: clamp(2.35rem, 4vw,
     .submit-button, .reset-link { grid-column: 1 / -1; }
     .reset-link { justify-self: start; }
     .feed-heading h2 { font-size: 1.55rem; }
+    .walk-photo { height: 220px; }
     .site-footer { padding-inline: 16px; }
 }
 @media (max-width: 430px) {

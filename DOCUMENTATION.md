@@ -24,6 +24,7 @@ Défini dans `balades/models.py` :
 | `commune` | Texte, 100 caractères maximum ; aucune liste de communes belges n’est appliquée |
 | `distance_km` | Décimal sur deux chiffres après la virgule ; la positivité n’est pas encore validée |
 | `lien_trace` | URL obligatoire |
+| `photo` | Image facultative lisible, jusqu’à 8 Mo |
 | `auteur` | Référence à un compte Django ; la suppression du compte supprime ses balades |
 | `statut` | `en_attente`, `validee` ou `refusee` ; `en_attente` par défaut |
 | `creee_le` | Date de création automatique |
@@ -50,6 +51,8 @@ Le formulaire n’autorise que les balades validées. Le modèle vérifie aussi 
 | `/admin/` | Administration Django | Compte administrateur |
 
 Les visiteurs voient le catalogue, ses informations de balade et les liens de tracé ; ils ne reçoivent pas le fil des publications. Les publications liées à une balade qui n’est plus validée sont aussi exclues du fil et du service photo. Les profils et interactions sociales n’ont pas encore de routes.
+
+Une image ajoutée à une balade est affichée dans le catalogue. L’administration Django accepte cette image lors de la création ou de la modification de la balade.
 
 ## Filtres du catalogue
 
