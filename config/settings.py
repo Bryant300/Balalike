@@ -47,11 +47,14 @@ for vercel_variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODU
 
 ALLOWED_HOSTS = list(dict.fromkeys(ALLOWED_HOSTS))
 
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
-    if origin.strip()
-]
+CSRF_TRUSTED_ORIGINS = []
+for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(","):
+    origin = origin.strip()
+    if not origin:
+        continue
+    if not origin.startswith(("http://", "https://")):
+        origin = f"https://{origin}"
+    CSRF_TRUSTED_ORIGINS.append(origin)
 for vercel_variable in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
     vercel_host = os.environ.get(vercel_variable, "").strip()
     if vercel_host:
