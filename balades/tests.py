@@ -140,6 +140,7 @@ class BaladePhotoTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'class="walk-photo"')
         self.assertContains(response, '/media/balades/test-photo.jpeg')
+        self.assertNotContains(response, '{{ balade.creee_le|date:"j F Y" }}')
 
     def test_catalogue_distance_filter_renders(self):
         response = self.client.get('/balades/', {'distance': 'lt5'})
